@@ -27,8 +27,9 @@ services:
       MYSQL_USER: ${MYSQL_USER}
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
       MYSQL_DB: ${MYSQL_DB}
-    volumes:
-      - mysql_data:/var/lib/mysql
+    depends_on:
+      mysql-db:
+        condition: service_healthy
     networks:
       - app-network
 
@@ -37,8 +38,14 @@ services:
       context: ./web_service
     ports:
       - "5004:5000"
+    environment:
+      MYSQL_HOST: ${MYSQL_HOST}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_DB: ${MYSQL_DB}
     depends_on:
       - scraping-service
+      - storage-service
     networks:
       - app-network
 
@@ -48,8 +55,6 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: ${MYSQL_DB}
-#      MYSQL_USER: ${MYSQL_USER}
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
     ports:
       - "3307:3306"
     volumes:

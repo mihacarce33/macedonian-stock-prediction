@@ -5,11 +5,9 @@ WORKDIR /app
 COPY requirements.txt /app/
 RUN pip install --no-cache-dir -r requirements.txt
 
-ENV PYTHONPATH=/app/Domasna2/architecture:$PYTHONPATH
-
 COPY . /app
 
-ENV FLASK_APP=/app/Domasna2/architecture/storage_service/app.py
+ENV FLASK_APP=/app/app.py
 
 EXPOSE 5003
 

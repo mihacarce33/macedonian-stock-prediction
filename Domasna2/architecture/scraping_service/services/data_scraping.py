@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 import os
 
 load_dotenv()
-db_password = os.getenv("MYSQL_ROOT_PASSWORD")
+db_password = os.getenv("MYSQL_PASSWORD")
 db_user = os.getenv("MYSQL_USER")
 db_name = os.getenv("MYSQL_DB")
 db_host = os.getenv("MYSQL_HOST")
@@ -66,10 +66,10 @@ def get_last_date_for_ticker(ticker):
     conn = None
     try:
         conn = mysql.connector.connect(
-            host='mysql-db',
-            user='root',
-            password='Mihail123',
-            database='MB_db'
+            host=os.getenv("MYSQL_HOST", "mysql-db"),
+            user=os.getenv("MYSQL_USER", "root"),
+            password=os.getenv("MYSQL_PASSWORD"),
+            database=os.getenv("MYSQL_DB")
         )
         if conn.is_connected():
             cursor = conn.cursor(dictionary=True)
@@ -77,7 +77,7 @@ def get_last_date_for_ticker(ticker):
             query = """
             SELECT MAX(date) 
             FROM ticker_data
-            JOIN Tickers ON ticker_data.ticker = Tickers.id
+            JOIN Tickers ON ticker_data.ticker = Tickers.ticker
             WHERE Tickers.ticker = %s;
             """
             cursor.execute(query, (ticker,))

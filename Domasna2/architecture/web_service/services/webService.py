@@ -1,3 +1,4 @@
+import os
 from textwrap import wrap
 from mysql.connector import Error
 import mysql.connector
@@ -21,10 +22,10 @@ from concurrent.futures import ThreadPoolExecutor
 def get_db_connection():
     try:
         conn = mysql.connector.connect(
-            host='mysql-db',
-            user='root',
-            password='Mihail123',
-            database='MB_db'
+            host=os.getenv("MYSQL_HOST", "mysql-db"),
+            user=os.getenv("MYSQL_USER", "root"),
+            password=os.getenv("MYSQL_PASSWORD"),
+            database=os.getenv("MYSQL_DB")
         )
         if conn.is_connected():
             return conn
@@ -217,7 +218,7 @@ def retrieve_and_analyze_sentiment(ticker):
 
         # Aggregate sentiment (simple example)
         positive = sum(1 for result in sentiment_results if result['sentiment'] == 'Positive')
-        negative = sum(1 for result in sentiment_results if result['sentiment'] == 'NEGATIVE')
+        negative = sum(1 for result in sentiment_results if result['sentiment'] == 'Negative')
 
         if positive > negative:
             action = "Buy stocks"

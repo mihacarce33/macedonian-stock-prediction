@@ -13,10 +13,10 @@ def insert_data_into_table(ticker, data):
     conn = None
     try:
         conn = mysql.connector.connect(
-            host='mysql-db',
-            user='root',
-            password='Mihail123',
-            database='MB_db'
+            host=os.getenv("MYSQL_HOST", "mysql-db"),
+            user=os.getenv("MYSQL_USER", "root"),
+            password=os.getenv("MYSQL_PASSWORD"),
+            database=os.getenv("MYSQL_DB")
         )
         if conn.is_connected():
             cursor = conn.cursor(dictionary=True)

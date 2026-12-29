@@ -11,9 +11,10 @@ class Ticker(db.Model):
 
 class TickerData(db.Model):
     __tablename__ = 'ticker_data'
+    __table_args__ = (db.UniqueConstraint('date', 'ticker', name='uq_date_ticker'),)
     id = db.Column(db.Integer, primary_key=True)
     ticker = db.Column(db.VARCHAR(255), db.ForeignKey('Tickers.ticker'), nullable=False)
-    date = db.Column(db.Date, nullable=False, unique=True)
+    date = db.Column(db.Date, nullable=False)
     last_transaction_price = db.Column(db.Float)
     max_price = db.Column(db.Float)
     min_price = db.Column(db.Float)
